@@ -12,7 +12,7 @@
 | [capture-before-render](capture-before-render) | [페이지는 다 떴는데 캡처는 비어 있었다](https://dudurian.tistory.com/207) | 캡처를 기다리는 기준별 빈 그림 횟수 |
 | [geojson-rooms-3d](geojson-rooms-3d) | [GeoJSON 도면을 3D 방으로 세우기, 가운데 구멍까지](https://dudurian.tistory.com/209) | GeoJSON 도면을 구멍까지 3D로 세우기 |
 | [cesium-eye-level](cesium-eye-level) | [Cesium 지도에서 건물 앞에 선 눈높이로 둘러보기](https://dudurian.tistory.com/210) | Cesium에서 사람 눈높이로 둘러보기 |
-| [ngraph-default-distance](ngraph-default-distance) | 준비 중 | 경로 찾기 라이브러리의 기본 거리와 실제 거리 비교 |
+| [ngraph-default-distance](ngraph-default-distance) | [최단 경로를 달라고 했더니 더 먼 길을 줬다](https://dudurian.tistory.com/211) | 경로 찾기 라이브러리의 기본 거리와 실제 거리 비교 |
 
 예제는 폴더마다 따로 실행합니다. Java 21이나 Node.js 22.17 이상이 필요하고, 실행 방법은 각 폴더의 README에 있습니다. 데이터는 모두 만들어 낸 값입니다.
 

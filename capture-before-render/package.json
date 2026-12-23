@@ -1,0 +1,8 @@
+{
+  "name": "capture-before-render",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node measure.mjs" },
+  "dependencies": { "pngjs": "7.0.0", "puppeteer": "26.3.0" }
+}

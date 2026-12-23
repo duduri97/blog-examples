@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>안내 화면 캡처 예제</title>
+<style>body { margin: 0; background: #fff } canvas { display: block }</style>
+<canvas id="canvas" width="960" height="540"></canvas>
+<script>
+  const query = new URLSearchParams(location.search);
+  const ctx = document.getElementById('canvas').getContext('2d');
+  ctx.fillStyle = '#0d1a2d';
+  ctx.fillRect(0, 0, 960, 540);
+
+  async function draw() {
+    const response = await fetch(`/route?delay=${query.get('delay')}&status=${query.get('status') ?? 200}`);
+    if (!response.ok) throw new Error(`경로 응답 ${response.status}`);
+    const points = await response.json();
+    // 데이터를 받은 뒤에도 그림 준비에 시간이 걸린다. 실제 화면에서는 아이콘이나 글꼴을 읽는 시간이다.
+    await new Promise((resolve) => setTimeout(resolve, Number(query.get('prepare') ?? 0)));
+    ctx.strokeStyle = '#ffb454';
+    ctx.lineWidth = 24;
+    ctx.beginPath();
+    points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.stroke();
+  }
+
+  // 그리기가 끝났는지, 실패했는지를 화면이 직접 알린다.
+  function run() {
+    delete document.body.dataset.error; // 앞에서 실패했어도 이번 결과만 남긴다
+    draw()
+      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => (document.body.dataset.render = 'done'))))
+      .catch((error) => {
+        document.body.dataset.error = error.message;
+        document.body.dataset.render = 'failed';
+      });
+  }
+
+  // poll이 있으면 첫 그리기도 그만큼 기다린다. 없으면 바로 그린다.
+  const poll = Number(query.get('poll') ?? 0);
+  if (poll) setInterval(run, poll);
+  else run();
+</script>
+</html>

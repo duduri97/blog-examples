@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoJSON 도면을 3D 방으로</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box }
+  html, body { height: 100% }
+  body { margin: 0; background: #eef3f9; color: #16243a; font: 15px/1.5 'Malgun Gothic', sans-serif; word-break: keep-all; overflow: hidden }
+  #view { position: fixed; inset: 0 }
+  #view canvas { display: block }
+  .panel { position: fixed; z-index: 1; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 12px 16px; border-radius: 10px; background: #ffffffee; box-shadow: 0 2px 10px #16243a22 }
+  h1 { font-size: 17px; margin: 0 0 6px }
+  label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer }
+  input { width: 20px; height: 20px }
+  .name { padding: 2px 8px; border-radius: 6px; background: #16243add; color: #fff; font-size: 13px; white-space: nowrap }
+</style>
+<div id="view"></div>
+<div class="panel">
+  <h1>GeoJSON 도면을 3D 방으로</h1>
+  <label><input type="checkbox" id="holes" checked> 가운데 구멍까지 처리</label>
+</div>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+<script type="module" src="main.js"></script>
+</html>

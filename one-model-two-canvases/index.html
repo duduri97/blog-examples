@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 모델 하나를 두 화면에</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; padding: 16px; background: #0d1a2d; color: #e6edf7; font: 15px/1.5 'Malgun Gothic', sans-serif; word-break: keep-all }
+  h1 { font-size: 20px; margin: 0 0 12px }
+  .ways { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px }
+  button { min-height: 40px; padding: 8px 14px; border: 1px solid #4a6286; border-radius: 8px; background: #16243a; color: inherit; font: inherit; cursor: pointer }
+  button[aria-pressed="true"] { background: #ffb454; border-color: #ffb454; color: #16243a; font-weight: 700 }
+  button:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 2px }
+  .views { display: grid; grid-template-columns: 3fr 1fr; gap: 12px; align-items: end }
+  figure { margin: 0 } figcaption { color: #9db4d3; margin-bottom: 4px }
+  canvas { display: block; width: 100%; border-radius: 8px; background: #16243a }
+  #main { aspect-ratio: 16 / 9 } #mini { aspect-ratio: 1 }
+  .one .views { grid-template-columns: 1fr } .one .mini { display: none }
+  table { margin-top: 14px; border-collapse: collapse } th, td { padding: 6px 14px 6px 0; text-align: left; border-bottom: 1px solid #2b3f5e }
+  @media (max-width: 600px) { .views { grid-template-columns: 1fr } #mini { max-width: 60% } }
+</style>
+<h1>3D 모델 하나를 두 화면에 띄우기</h1>
+<div class="ways" role="group" aria-label="모델을 넣는 방법">
+  <button data-way="same">같은 객체를 두 번</button>
+  <button data-way="clone">복제</button>
+  <button data-way="material">복제 + 재질도 복제</button>
+  <button data-way="scissor">캔버스 하나를 나눠 그리기</button>
+  <button id="paint">작은 화면에서 설비 하나 칠하기</button>
+</div>
+<div class="views">
+  <figure><figcaption>본 화면</figcaption><canvas id="main"></canvas></figure>
+  <figure class="mini"><figcaption>작은 화면</figcaption><canvas id="mini"></canvas></figure>
+</div>
+<table aria-live="polite">
+  <tr><th></th><th>본 화면</th><th>작은 화면</th></tr>
+  <tr><th>장면에 있는 설비</th><td id="mainCount"></td><td id="miniCount"></td></tr>
+  <tr><th>칠한 설비의 색</th><td id="mainColor"></td><td id="miniColor"></td></tr>
+  <tr><th>GPU에 올린 도형</th><td id="mainGeo"></td><td id="miniGeo"></td></tr>
+</table>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js" } }</script>
+<script type="module" src="main.js"></script>
+</html>

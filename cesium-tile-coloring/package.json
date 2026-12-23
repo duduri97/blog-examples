@@ -1,0 +1,8 @@
+{
+  "name": "cesium-tile-coloring",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "make": "node make-tiles.mjs", "start": "node ../serve.mjs" },
+  "dependencies": { "cesium": "1.148.1" }
+}

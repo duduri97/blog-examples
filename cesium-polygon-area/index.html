@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지도에서 땅 넓이 재기</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="node_modules/cesium/Build/Cesium/Widgets/widgets.css">
+<style>
+  * { box-sizing: border-box }
+  html, body, #map { height: 100%; margin: 0 }
+  body { font: 15px/1.5 'Malgun Gothic', sans-serif; word-break: keep-all; overflow: hidden }
+  .panel { position: fixed; z-index: 1; left: 12px; top: 12px; width: min(400px, calc(100% - 24px)); padding: 12px 16px; border-radius: 10px; background: #fffffff2; color: #16243a }
+  h1 { font-size: 17px; margin: 0 0 4px } p { margin: 0 0 8px }
+  .shapes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px }
+  button { min-height: 40px; padding: 6px 12px; border: 0; border-radius: 8px; background: #16243a; color: #fff; font: inherit; cursor: pointer }
+  button:focus-visible { outline: 3px solid #2f80ed; outline-offset: 2px }
+  dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0 } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums }
+  .right { font-weight: 700; color: #17703f }
+</style>
+<div id="map"></div>
+<div class="panel">
+  <h1>땅 넓이 재기</h1>
+  <p>바닥을 차례로 눌러 그리거나 도형을 고르세요.</p>
+  <div class="shapes" id="shapes"></div>
+  <dl aria-live="polite">
+    <dt>1,000으로 나눠 표시</dt><dd id="divided">-</dd>
+    <dt>길이를 먼저 구해 더함</dt><dd id="lengths">-</dd>
+    <dt class="right">방향째 더함</dt><dd class="right" id="area">-</dd>
+  </dl>
+</div>
+<script>window.CESIUM_BASE_URL = 'node_modules/cesium/Build/Cesium/';</script>
+<script type="importmap">{ "imports": { "cesium": "./node_modules/cesium/Build/Cesium/index.js" } }</script>
+<script type="module" src="main.js"></script>
+</html>

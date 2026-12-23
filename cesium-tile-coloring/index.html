@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 건물을 조건별로 색칠하기</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="node_modules/cesium/Build/Cesium/Widgets/widgets.css">
+<style>
+  * { box-sizing: border-box }
+  html, body, #map { height: 100%; margin: 0 }
+  body { font: 15px/1.5 'Malgun Gothic', sans-serif; word-break: keep-all; overflow: hidden }
+  .panel { position: fixed; z-index: 1; left: 12px; top: 12px; width: min(380px, calc(100% - 24px)); padding: 12px 16px; border-radius: 10px; background: #fffffff2; color: #16243a }
+  h1 { font-size: 17px; margin: 0 0 4px }
+  fieldset { border: 0; margin: 0 0 6px; padding: 0 } legend { padding: 0; font-weight: 700 }
+  label { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer }
+  .row { display: flex; gap: 6px; margin-bottom: 8px }
+  button { flex: 1; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 8px; background: #16243a; color: #fff; font: inherit; cursor: pointer }
+  button:focus-visible, input:focus-visible { outline: 3px solid #2f80ed; outline-offset: 2px }
+  dl { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 0 0 8px } dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: 13px }
+  .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; border-radius: 3px; vertical-align: -1px }
+</style>
+<div id="map"></div>
+<div class="panel">
+  <h1>건물을 경과 연수로 칠하기</h1>
+  <p id="missing" role="alert" hidden>타일이 없습니다. <code>npm run make</code>를 먼저 실행하세요.</p>
+  <fieldset id="ways">
+    <legend>칠하는 방법</legend>
+    <label><input type="radio" name="way" value="once"> 누를 때 보이는 건물만</label>
+    <label><input type="radio" name="way" value="always"> 새로 보이는 건물도</label>
+  </fieldset>
+  <div class="row"><button type="button" id="move">옆 동네로</button><button type="button" id="all">전체 보기</button></div>
+  <dl>
+    <dt>보이는 타일의 건물</dt><dd id="seen">-</dd>
+    <dt>색이 빠진 건물</dt><dd id="gray">-</dd>
+    <dt>정보 요청</dt><dd id="requests">-</dd>
+  </dl>
+  <ul class="legend" id="legend"></ul>
+</div>
+<script>window.CESIUM_BASE_URL = 'node_modules/cesium/Build/Cesium/';</script>
+<script type="importmap">{ "imports": { "cesium": "./node_modules/cesium/Build/Cesium/index.js" } }</script>
+<script type="module" src="main.js"></script>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "ngraph-default-distance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node compare.mjs" },
+  "dependencies": { "ngraph.graph": "20.1.2", "ngraph.path": "1.6.1" }
+}

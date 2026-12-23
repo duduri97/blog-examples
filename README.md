@@ -2,7 +2,7 @@
 
 Spring Cloud Gateway Server MVC가 `304 Not Modified`를 만들 때 타일 서버(업스트림) 연결을 풀에 돌려주지 않는 현상을 재현하고, 고친 뒤와 비교하는 작은 예제입니다.
 
-- 원인과 해결 과정: 블로그 글 (발행 후 링크)
+- 원인과 해결 과정: [블로그](https://dudurian.tistory.com/)
 - 공식 저장소의 같은 문제: [spring-cloud-gateway 이슈 4259](https://github.com/spring-cloud/spring-cloud-gateway/issues/4259)
 
 ## 결과

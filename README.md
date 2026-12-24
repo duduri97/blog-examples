@@ -16,6 +16,8 @@
 | [cesium-polygon-area](cesium-polygon-area) | [지도 면적 측정이 1,000배 작게 나왔다](https://dudurian.tistory.com/213) | Cesium 지도에서 찍은 점으로 땅 넓이 구하기 |
 | [glb-size-diet](glb-size-diet) | [146MB 건물 모델을 16MB로 줄이기](https://dudurian.tistory.com/214) | 3D 모델 용량을 단계별로 줄이며 재기 |
 | [cesium-tile-coloring](cesium-tile-coloring) | [3D 건물을 조건별로 칠했는데 지도를 옮기면 회색이 됐다](https://dudurian.tistory.com/215) | 3D 건물을 조건별로 칠하고 새로 보이는 건물까지 채우기 |
+| [geoserver-layer-switch](geoserver-layer-switch) | [GeoServer 레이어를 껐더니 관리 목록에서도 사라졌다](https://dudurian.tistory.com/217) | GeoServer 레이어 목록을 읽는 두 방법 비교 |
+| [cesium-bim-part-center](cesium-bim-part-center) | [BIM 부재마다 표시를 놓았더니 한 점에 모였다](https://dudurian.tistory.com/218) | 3D 건물 부재의 한가운데에 표시 놓기 |
 
 예제는 폴더마다 따로 실행합니다. Java 21이나 Node.js 22.17 이상이 필요하고, 실행 방법은 각 폴더의 README에 있습니다. 데이터는 모두 만들어 낸 값입니다.
 
